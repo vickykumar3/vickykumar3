@@ -52,7 +52,7 @@ Problems solved on **LeetCode**
 | Strings             | 15               |
 | Linked List         | 4               |
 | Stack               | 15               |
-| Trees               | 0               |
+| Trees               | 1               |
 | Graph               | 0               |
 | Dynamic Programming | 0               |
 
