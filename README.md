@@ -1,3 +1,11 @@
+<div align="center">
+  <img
+    src="https://capsule-render.vercel.app/api?type=waving&color=0:00F5FF,100:8A2BE2&height=200&section=header&text=Vicky%20Kumar&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=35"
+    width="100%"
+  />
+  <h3>Full Stack Developer | Java & DSA | AI & LLM Enthusiast</h3>
+</div>
+
 
 <div align="center">
 
