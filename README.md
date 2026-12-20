@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="./assets/neon-banner.png" width="100%" alt="Vicky Kumar Banner" />
+</p>
+
+
 <div align="center">
   <img src="./assets/neon-banner.png"
        width="100%"
