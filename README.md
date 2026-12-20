@@ -1,20 +1,7 @@
 <div align="center">
-  <img
-    src="https://capsule-render.vercel.app/api?type=waving&color=0:00F5FF,100:8A2BE2&height=200&section=header&text=Vicky%20Kumar&fontSize=55&fontColor=ffffff&animation=fadeIn&fontAlignY=35"
-    width="100%"
-  />
-  <h3>Full Stack Developer | Java & DSA | AI & LLM Enthusiast</h3>
-</div>
-
-
-<div align="center">
-
-# 👋 Hi, I'm Vicky Kumar
-
-### 💻 Future Full Stack Developer | Java & DSA Enthusiast
-
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=00E5FF&center=true&vCenter=true&width=600&lines=Building+Web+Applications;Learning+MERN+Stack;Solving+DSA+Problems+in+Java" />
-
+  <img src="./assets/neon-banner.png"
+       width="100%"
+       alt="Vicky Kumar Neon Developer Banner"/>
 </div>
 
 ---
@@ -106,7 +93,7 @@
 
 <div align="center">
 
-  
+
 ## 🐍 My Contribution Snake
 
 <div align="center">
@@ -127,6 +114,8 @@
   />
 </div>
 
+
+---
 
 ### ✨ "Consistency is the key to success."
 
