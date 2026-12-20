@@ -13,17 +13,54 @@
 
 ## 👨‍💻 About Me
 
-- 🎓 B.Tech Computer Science Engineering Student
-- 🌱 Learning React.js, Node.js and Express.js
-- 💡 Interested in Full Stack Development
-- 🧠 Practicing Data Structures and Algorithms in Java
-- 🎯 Goal: Become a Skilled Software Developer
 
-## 🛠️ Tech Stack
+## 👨‍💻 About Me
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=java,html,css,js,react,nodejs,express,mongodb,git,github,vscode" />
+- 💻 Full Stack Developer
+- 🎓 B.Tech in Computer Science Engineering
+- 🚀 Building modern and scalable web applications
+- 🧠 Strong interest in DSA, Java and problem solving
+- 🤖 Working with LLMs and AI Agents
+- 🛠️ Experienced with API testing using Postman and Hoppscotch
+- 🎯 Passionate about software engineering and building impactful products
+
+
+
+## 🛠️ Tech Stack & Tools
+
+### 💻 Programming Languages
+<p>
+  <img src="https://skillicons.dev/icons?i=java,js,ts" />
 </p>
+
+### 🎨 Frontend Development
+<p>
+  <img src="https://skillicons.dev/icons?i=html,css,react,nextjs" />
+</p>
+
+### ⚙️ Backend Development
+<p>
+  <img src="https://skillicons.dev/icons?i=nodejs,express,mongodb" />
+</p>
+
+### 🤖 AI & LLM
+- Large Language Models (LLMs)
+- AI Agents
+- Prompt Engineering
+
+### 🧪 API Testing
+<p>
+  <img src="https://skillicons.dev/icons?i=postman" />
+  <img src="https://hoppscotch.io/favicon.ico" height="48" />
+  <b>Hoppscotch</b>
+</p>
+
+### 🔧 Developer Tools
+<p>
+  <img src="https://skillicons.dev/icons?i=git,github,vscode" />
+</p>
+
+
 
 ## 🌐 Connect With Me
 
