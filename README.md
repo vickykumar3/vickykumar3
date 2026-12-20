@@ -1,105 +1,66 @@
 
+<div align="center">
 
-## 🌐 Socials:
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/__vickypandey) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/www.linkedin.com/in/vicky-kumar-b820a832a) 
-[![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:krvicky709@gmail.com) 
+# 👋 Hi, I'm Vicky Kumar
 
-# 💻 Tech Stack:
- ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) 
+### 💻 Future Full Stack Developer | Java & DSA Enthusiast
 
-## ⚙️ Frameworks
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=00E5FF&center=true&vCenter=true&width=600&lines=Building+Web+Applications;Learning+MERN+Stack;Solving+DSA+Problems+in+Java" />
 
-![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
+</div>
 
-## 🛠 Tools & Technologies
+---
 
-<p align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="40" alt="HTML"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="40" alt="CSS"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="40" alt="JavaScript"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" height="40" alt="Git"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" height="40" alt="GitHub"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" height="40" alt="VS Code"/>
+## 👨‍💻 About Me
+
+- 🎓 B.Tech Computer Science Engineering Student
+- 🌱 Learning React.js, Node.js and Express.js
+- 💡 Interested in Full Stack Development
+- 🧠 Practicing Data Structures and Algorithms in Java
+- 🎯 Goal: Become a Skilled Software Developer
+
+## 🛠️ Tech Stack
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=java,html,css,js,react,nodejs,express,mongodb,git,github,vscode" />
 </p>
 
+## 🌐 Connect With Me
 
-## 👨‍💻 Platform
+<p align="center">
+  <a href="https://www.linkedin.com/in/vicky-kumar-b820a832a/">
+    LinkedIn
+  </a> |
+  <a href="https://leetcode.com/u/vickykumar__/">
+    LeetCode
+  </a> |
+  <a href="https://github.com/vickykumar3">
+    GitHub
+  </a>
+</p>
 
-Problems solved on **LeetCode**
+## 📊 GitHub Stats
 
+<div align="center">
 
-## 📚 Topics Covered
-* Binary search
-* Arrays
-* Strings
-* Linked List
-* Stack
-* Queue
-* Trees
-* Graph
-* Recursion
-* Dynamic Programming
-* Greedy
+<img height="170" src="https://github-readme-stats.vercel.app/api?username=vickykumar3&show_icons=true&theme=tokyonight&title_color=00E5FF&icon_color=00E5FF" />
 
----
+<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=vickykumar3&layout=compact&theme=tokyonight" />
 
-## 📊 Progress Tracker
+</div>
 
-| Topic               | Problems Solved |
-| ------------------- | --------------- |
-|Binary search        | 16
-|Arrays               | 30               |
-| Strings             | 15               |
-| Linked List         | 4               |
-| Stack               | 15               |
-| Trees               | 10              |
-| Graph               | 0               |
-| Dynamic Programming | 0               |
+## 🔥 GitHub Streak
 
-*(Progress will be updated regularly as I solve more problems.)*
+<div align="center">
+
+<img src="https://streak-stats.demolab.com?user=vickykumar3&theme=tokyonight&ring=00E5FF&fire=BC13FE" />
+
+</div>
 
 ---
 
-## 💻 Languages Used
+<div align="center">
 
-* Java
+### ✨ "Consistency is the key to success."
 
-
----
-
- Structure
-
-```
-LeetCode-DSA-Solutions
-|--- Binary Search
-├── Arrays
-├── Strings
-├── LinkedList
-├── Stack
-├── Trees
-├── Graph
-└── Dynamic-Programming
-```
-
-## 🎯 Goal
-
-* Solve **300+ DSA problems**
-* Strengthen problem-solving skills
-* Prepare for coding interviews and placements
-
----
-
-## 🔗 My LeetCode & Geeksforgeeks Profile
-
- LeetCode profile link here
- 
-https://leetcode.com/u/vickykumar__/
-
-
----
-
-
-
-
-
-
+</div>
