@@ -77,6 +77,8 @@
     "Node.js",
     "Express",
     "MongoDB",
+    "MySQL",
+    "Redis",
     "LLMs & AI Agents",
     "Postman",
     "Hoppscotch",
