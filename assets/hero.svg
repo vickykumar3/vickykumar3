@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="264" viewBox="0 0 840 264" role="img" aria-label="Vicky Kumar">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#070b14"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="76%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="44%" cy="108%" r="42%">
+      <stop offset="0%" stop-color="#c7f464" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#c7f464" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shimmer" x1="0%" y1="0%" x2="200%" y2="0%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="42%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#c7f464"/>
+      <stop offset="58%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+      <animate attributeName="x1" values="-100%;100%" dur="5.2s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="100%;300%" dur="5.2s" repeatCount="indefinite"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect width="840" height="264" rx="18"/>
+    </clipPath>
+    <clipPath id="typeClip">
+      <rect x="46" y="34" height="32" width="0">
+        <animate attributeName="width" values="0;160;160;0" keyTimes="0;0.3;0.88;1" dur="6s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+  </defs>
+  <style>
+    .sans { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .cursor { animation: blink 1s steps(1) infinite; }
+    .pulse { animation: pulse 2.2s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <rect width="840" height="264" fill="url(#bg)"/>
+    <rect width="840" height="264" fill="url(#glow1)"/>
+    <rect width="840" height="264" fill="url(#glow2)"/>
+    <circle cx="28" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="28" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="28" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="28" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="28" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="28" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="68" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="68" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="68" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="68" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="68" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="68" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="108" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="108" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="108" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="108" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="108" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="108" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="148" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="148" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="148" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="148" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="148" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="148" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="188" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="188" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="188" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="188" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="188" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="188" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="228" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="228" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="228" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="228" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="228" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="228" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="268" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="268" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="268" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="268" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="268" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="268" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="308" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="308" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="308" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="308" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="308" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="308" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="348" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="348" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="348" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="348" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="348" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="348" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="388" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="388" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="388" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="388" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="388" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="388" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="428" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="428" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="428" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="428" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="428" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="428" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="468" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="468" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="468" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="468" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="468" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="468" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="508" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="508" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="508" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="508" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="508" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="508" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="548" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="548" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="548" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="548" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="548" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="548" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="588" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="588" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="588" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="588" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="588" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="588" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="628" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="628" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="628" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="628" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="628" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="628" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="668" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="668" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="668" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="668" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="668" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="668" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="708" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="708" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="708" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="708" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="708" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="708" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="748" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="748" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="748" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="748" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="748" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="748" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="788" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="788" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="788" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="788" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="788" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="788" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="828" cy="24" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="828" cy="64" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="828" cy="104" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="828" cy="144" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="828" cy="184" r="1" fill="#ffffff" fill-opacity="0.06"/><circle cx="828" cy="224" r="1" fill="#ffffff" fill-opacity="0.06"/>
+
+    <!-- Orbit graphic -->
+    <g transform="translate(690,132)">
+      <circle r="108" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1"/>
+      <circle r="76" fill="none" stroke="#c7f464" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="5 6"/>
+      <circle r="44" fill="none" stroke="#94a3b8" stroke-opacity="0.22" stroke-width="1"/>
+
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+        <circle cx="108" cy="0" r="4" fill="#38bdf8"/>
+        <circle cx="-108" cy="0" r="2.5" fill="#f472b6" fill-opacity="0.85"/>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="10s" repeatCount="indefinite"/>
+        <circle cx="0" cy="-76" r="4.5" fill="#c7f464"/>
+        <circle cx="53" cy="54" r="2.5" fill="#38bdf8" fill-opacity="0.8"/>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/>
+        <circle cx="-44" cy="0" r="3" fill="#fb923c"/>
+      </g>
+
+      <circle r="24" fill="#c7f464"/>
+      <text class="mono" x="0" y="5" text-anchor="middle" font-size="13" font-weight="800" fill="#0b1120">&lt;/&gt;</text>
+    </g>
+
+    <!-- Terminal prompt -->
+    <g clip-path="url(#typeClip)">
+      <text class="mono" x="46" y="56" font-size="16" font-weight="600">
+        <tspan fill="#94a3b8">~ $ </tspan><tspan fill="#e2e8f0">whoami</tspan>
+      </text>
+    </g>
+    <rect class="cursor" x="148" y="41" width="9" height="19" rx="1.5" fill="#c7f464" fill-opacity="0.85"/>
+
+    <!-- Shimmering Name -->
+    <text class="sans" x="46" y="128" font-size="54" font-weight="800" letter-spacing="-1.5" fill="url(#shimmer)">Vicky Kumar</text>
+
+    <!-- Tagline -->
+    <text class="sans" x="46" y="168" font-size="18.5" font-weight="500"><tspan fill="#e2e8f0">Full Stack Developer</tspan><tspan fill="#c7f464" font-weight="700"> / </tspan><tspan fill="#e2e8f0">Java &amp; DSA</tspan><tspan fill="#c7f464" font-weight="700"> / </tspan><tspan fill="#e2e8f0">AI Agents</tspan></text>
+
+    <!-- Pills -->
+    <rect x="46" y="198" width="126" height="32" rx="16" fill="#c7f464"/>
+    <text class="mono" x="109.0" y="219" text-anchor="middle" font-size="13" font-weight="700" fill="#0b1120">@vickykumar3</text>
+
+    <rect x="186" y="198" width="250.6" height="32" rx="16" fill="#0f172a" fill-opacity="0.72" stroke="#334155" stroke-width="1"/>
+    <circle class="pulse" cx="203" cy="214" r="4.5" fill="#4ade80"/>
+    <text class="sans" x="216" y="219" font-size="13" font-weight="600" fill="#cbd5e1">B.Tech CSE · shipping daily</text>
+  </g>
+  <rect x="0.75" y="0.75" width="838.5" height="262.5" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+</svg>

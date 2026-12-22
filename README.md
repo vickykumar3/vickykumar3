@@ -1,127 +1,42 @@
-<p align="center">
-  <img src="./assets/neon-banner.png" width="100%" alt="Vicky Kumar Banner" />
-</p>
-
-
 <div align="center">
-  <img src="./assets/neon-banner.png"
-       width="100%"
-       alt="Vicky Kumar Neon Developer Banner"/>
-</div>
 
----
+<img src="./assets/hero.svg" alt="Vicky Kumar" width="100%"/>
 
+<br/><br/>
 
+<img src="./assets/about.svg" alt="About" width="100%"/>
 
-
-## 👨‍💻 About Me
-
-- 💻 Full Stack Developer
-- 🎓 B.Tech in Computer Science Engineering
-- 🚀 Building modern and scalable web applications
-- 🧠 Strong interest in DSA, Java and problem solving
-- 🤖 Working with LLMs and AI Agents
-- 🛠️ Experienced with API testing using Postman and Hoppscotch
-- 🎯 Passionate about software engineering and building impactful products
-
-
-
-## 🛠️ Tech Stack & Tools
-
-### 💻 Programming Languages
-<p>
-  <img src="https://skillicons.dev/icons?i=java,js,ts" />
-</p>
-
-### 🎨 Frontend Development
-<p>
-  <img src="https://skillicons.dev/icons?i=html,css,react,nextjs" />
-</p>
-
-### ⚙️ Backend Development
-<p>
-  <img src="https://skillicons.dev/icons?i=nodejs,express,mongodb" />
-</p>
-
-### 🤖 AI & LLM
-- Large Language Models (LLMs)
-- AI Agents
-- Prompt Engineering
-
-### 🧪 API Testing
-<p>
-  <img src="https://skillicons.dev/icons?i=postman" />
-  <img src="https://hoppscotch.io/favicon.ico" height="48" />
-  <b>Hoppscotch</b>
-</p>
-
-### 🔧 Developer Tools
-<p>
-  <img src="https://skillicons.dev/icons?i=git,github,vscode" />
-</p>
-
-
-
-## 🌐 Connect With Me
+<br/><br/>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/vicky-kumar-b820a832a/">
-    LinkedIn
-  </a> |
-  <a href="https://leetcode.com/u/vickykumar__/">
-    LeetCode
-  </a> |
-  <a href="https://github.com/vickykumar3">
-    GitHub
-  </a>
+  <a href="https://www.linkedin.com/in/vicky-kumar-b820a832a/"><img src="./assets/link-linkedin.svg" alt="LinkedIn" width="198"/></a>
+  <a href="https://leetcode.com/u/vickykumar__/"><img src="./assets/link-leetcode.svg" alt="LeetCode" width="198"/></a>
+  <a href="https://github.com/vickykumar3"><img src="./assets/link-github.svg" alt="GitHub" width="198"/></a>
 </p>
 
-## 📊 GitHub Stats
+<br/>
 
-<div align="center">
+<img src="./assets/city.svg" alt="3D contribution city" width="100%"/>
 
-<img height="170" src="https://github-readme-stats.vercel.app/api?username=vickykumar3&show_icons=true&theme=tokyonight&title_color=00E5FF&icon_color=00E5FF" />
+<br/><br/>
 
-<img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=vickykumar3&layout=compact&theme=tokyonight" />
+<img src="./assets/fish-tank.svg" alt="Contribution fish tank" width="100%"/>
 
-</div>
+<br/><br/>
 
-## 🔥 GitHub Streak
+<table>
+  <tr>
+    <td width="50%"><a href="https://github.com/vickykumar3/Leetcode-solutions"><img src="./assets/project-1.svg" alt="Leetcode-solutions" width="100%"/></a></td>
+    <td width="50%"><a href="https://github.com/vickykumar3/CarRentalSystem"><img src="./assets/project-2.svg" alt="CarRentalSystem" width="100%"/></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="https://github.com/vickykumar3/Project-Practice"><img src="./assets/project-3.svg" alt="Project-Practice" width="100%"/></a></td>
+    <td width="50%"><a href="https://github.com/vickykumar3/Geeksforgeeks-solution"><img src="./assets/project-4.svg" alt="Geeksforgeeks-solution" width="100%"/></a></td>
+  </tr>
+</table>
 
-<div align="center">
+<br/>
 
-<img src="https://streak-stats.demolab.com?user=vickykumar3&theme=tokyonight&ring=00E5FF&fire=BC13FE" />
-
-</div>
-
----
-
-<div align="center">
-
-
-## 🐍 My Contribution Snake
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/vickykumar3/vickykumar3/output/github-contribution-grid-snake-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/vickykumar3/vickykumar3/output/github-contribution-grid-snake.svg">
-    <img alt="GitHub Contribution Snake" src="https://raw.githubusercontent.com/vickykumar3/vickykumar3/output/github-contribution-grid-snake.svg">
-  </picture>
-</div>
-
-## 🏙️ My 3D Contribution Graph
-
-<div align="center">
-  <img
-    src="https://raw.githubusercontent.com/vickykumar3/vickykumar3/profile-3d/profile-night-view.svg"
-    width="100%"
-    alt="3D GitHub Contribution Graph"
-  />
-</div>
-
-
----
-
-### ✨ "Consistency is the key to success."
+<img src="./assets/tools.svg" alt="Tools and stack" width="100%"/>
 
 </div>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="138" viewBox="0 0 412 138" role="img" aria-label="Project-Practice">
+  <defs>
+    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="sweep3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c7f464" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#c7f464" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#c7f464" stop-opacity="0"/>
+      <animate attributeName="x1" values="-60%;120%" begin="2.7s" dur="3.8s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0%;180%" begin="2.7s" dur="3.8s" repeatCount="indefinite"/>
+    </linearGradient>
+    <clipPath id="pc3">
+      <rect width="412" height="138" rx="14"/>
+    </clipPath>
+  </defs>
+  <style>
+    .sans { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+  <g clip-path="url(#pc3)">
+    <rect width="412" height="138" fill="url(#pbg)"/>
+    <circle cx="384" cy="10" r="68" fill="#f1e05a" fill-opacity="0.1"/>
+    <rect x="0" y="0" width="412" height="2.6" fill="url(#sweep3)"/>
+    <text class="sans" x="22" y="38" font-size="19" font-weight="800" fill="#f8fafc">Project-Practice</text>
+    <text class="sans" x="22" y="66" font-size="13.5" fill="#cbd5e1">Daily web development practice projects</text><text class="sans" x="22" y="86" font-size="13.5" fill="#cbd5e1">spanning DAY1 through DAY7.</text>
+    <circle cx="28" cy="112" r="5" fill="#f1e05a"/>
+    <text class="sans" x="40" y="116" font-size="12.5" font-weight="600" fill="#cbd5e1">JavaScript</text>
+    <text class="mono" x="390" y="116" text-anchor="end" font-size="12.5" font-weight="700" fill="#c7f464">open repo -&gt;</text>
+  </g>
+  <rect x="0.75" y="0.75" width="410.5" height="136.5" rx="13.5" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.2"/>
+</svg>

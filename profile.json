@@ -1,0 +1,88 @@
+{
+  "username": "vickykumar3",
+  "name": "Vicky Kumar",
+  "tagline": "Full Stack Developer / Java & DSA / AI Agents",
+  "status": "B.Tech CSE · shipping daily",
+  "accent": "#c7f464",
+  "accent_secondary": "#38bdf8",
+  "about_lines": [
+    "B.Tech CSE — building modern, scalable web apps.",
+    "Strong in Java, DSA & problem solving (LeetCode & GFG).",
+    "Exploring LLMs, AI Agents & clean backend APIs."
+  ],
+  "links": [
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "value": "vicky-kumar",
+      "url": "https://www.linkedin.com/in/vicky-kumar-b820a832a/",
+      "color": "#0ea5e9",
+      "icon": "in"
+    },
+    {
+      "id": "leetcode",
+      "label": "LeetCode",
+      "value": "vickykumar__",
+      "url": "https://leetcode.com/u/vickykumar__/",
+      "color": "#f59e0b",
+      "icon": "LC"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "value": "@vickykumar3",
+      "url": "https://github.com/vickykumar3",
+      "color": "#c7f464",
+      "icon": "gh"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Leetcode-solutions",
+      "description": "LeetCode solutions categorized by difficulty and topics, implemented mainly in Java.",
+      "language": "Java",
+      "language_color": "#b07219",
+      "url": "https://github.com/vickykumar3/Leetcode-solutions"
+    },
+    {
+      "name": "CarRentalSystem",
+      "description": "Object-oriented Car Rental System built in Java with Car and Main classes.",
+      "language": "Java",
+      "language_color": "#b07219",
+      "url": "https://github.com/vickykumar3/CarRentalSystem"
+    },
+    {
+      "name": "Project-Practice",
+      "description": "Daily web development practice projects spanning DAY1 through DAY7.",
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "url": "https://github.com/vickykumar3/Project-Practice"
+    },
+    {
+      "name": "Geeksforgeeks-solution",
+      "description": "GeeksforGeeks DSA solutions organized by Basic, Easy, and Medium difficulty.",
+      "language": "Java",
+      "language_color": "#b07219",
+      "url": "https://github.com/vickykumar3/Geeksforgeeks-solution"
+    }
+  ],
+  "tools": [
+    "Java",
+    "JavaScript",
+    "TypeScript",
+    "HTML",
+    "CSS",
+    "React",
+    "Next.js",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "LLMs & AI Agents",
+    "Postman",
+    "Hoppscotch",
+    "Git",
+    "VS Code"
+  ],
+  "city_height": 1.0,
+  "fish_duration_seconds": 36
+}

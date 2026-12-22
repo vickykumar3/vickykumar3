@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="62" viewBox="0 0 204 62" role="img" aria-label="LeetCode">
+  <defs>
+    <linearGradient id="lbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <radialGradient id="lglow" cx="15%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .sans { font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  </style>
+  <rect width="204" height="62" rx="12" fill="url(#lbg)"/>
+  <rect width="204" height="62" rx="12" fill="url(#lglow)"/>
+  <rect x="0.75" y="0.75" width="202.5" height="60.5" rx="11.5" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.2"/>
+  <rect x="12" y="13" width="36" height="36" rx="10" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-opacity="0.4" stroke-width="1"/>
+  <text class="sans" x="30" y="36" text-anchor="middle" font-size="14" font-weight="800" fill="#f59e0b">LC</text>
+  <text class="sans" x="58" y="26" font-size="11" font-weight="600" fill="#94a3b8">LeetCode</text>
+  <text class="sans" x="58" y="45" font-size="13.5" font-weight="700" fill="#f8fafc">vickykumar__</text>
+  <text class="mono" x="190" y="36" text-anchor="end" font-size="12" font-weight="700" fill="#c7f464">-&gt;</text>
+</svg>
