@@ -24,6 +24,10 @@
 
 <br/><br/>
 
+<img src="./assets/activity-graph.svg" alt="30-day activity line graph" width="100%"/>
+
+<br/><br/>
+
 <table>
   <tr>
     <td width="50%"><a href="https://github.com/vickykumar3/Leetcode-solutions"><img src="./assets/project-1.svg" alt="Leetcode-solutions" width="100%"/></a></td>

@@ -1034,6 +1034,198 @@ def render_fish_tank(cfg: dict[str, Any], stats: dict[str, Any]) -> str:
 """
 
 
+def render_activity_graph(cfg: dict[str, Any], stats: dict[str, Any]) -> str:
+    """Smooth neon last-30-days contribution activity line graph (pure SVG + SMIL)."""
+    w, h = 880, 296
+    accent = cfg["accent"]
+    accent2 = cfg["accent_secondary"]
+
+    # Flatten calendar days and take the last 30 days
+    flat = [d for wk in stats["weeks"] for d in wk]
+    recent = flat[-30:] if len(flat) >= 30 else flat
+    if not recent:
+        recent = [{"date": dt.date.today().isoformat(), "count": 0, "weekday": 0}]
+
+    counts = [int(d["count"]) for d in recent]
+    total_30 = sum(counts)
+    active_30 = sum(1 for c in counts if c > 0)
+    avg_30 = total_30 / max(1, len(counts))
+    peak_val = max(counts)
+    peak_idx = counts.index(peak_val)
+    y_max = max(4, int(math.ceil(peak_val / 4.0) * 4))
+
+    # Plot box (generous top headroom so peak pill never overlaps the peak dot)
+    pl, pr, pt_y, pb = 54.0, 34.0, 96.0, 48.0
+    pw = w - pl - pr
+    ph = h - pt_y - pb
+    n = len(recent)
+
+    def x_at(i: int) -> float:
+        return pl + (i / max(1, n - 1)) * pw
+
+    def y_at(v: float) -> float:
+        return pt_y + ph - (v / y_max) * ph
+
+    pts = [(x_at(i), y_at(c)) for i, c in enumerate(counts)]
+
+    # Smooth monotone-ish cubic Bezier curve (clamped to plot baseline/top so zero overshoot!)
+    if len(pts) == 1:
+        line_d = f"M {pts[0][0]:.1f},{pts[0][1]:.1f}"
+    else:
+        segs = [f"M {pts[0][0]:.1f},{pts[0][1]:.1f}"]
+        for i in range(len(pts) - 1):
+            x0, y0 = pts[i]
+            x1, y1 = pts[i + 1]
+            dx = (x1 - x0) * 0.42
+            cp1x, cp1y = x0 + dx, y0
+            cp2x, cp2y = x1 - dx, y1
+            segs.append(f"C {cp1x:.1f},{cp1y:.1f} {cp2x:.1f},{cp2y:.1f} {x1:.1f},{y1:.1f}")
+        line_d = " ".join(segs)
+
+    area_d = f"{line_d} L {pts[-1][0]:.1f},{pt_y + ph:.1f} L {pts[0][0]:.1f},{pt_y + ph:.1f} Z"
+
+    # Y-axis horizontal gridlines & labels
+    grid_svg = []
+    for step_i in range(5):
+        val = int(round((y_max / 4.0) * step_i))
+        gy = y_at(val)
+        grid_svg.append(
+            f'<line x1="{pl:.1f}" y1="{gy:.1f}" x2="{w - pr:.1f}" y2="{gy:.1f}" '
+            f'stroke="#ffffff" stroke-opacity="0.07" stroke-width="1" stroke-dasharray="4 5"/>'
+        )
+        grid_svg.append(
+            f'<text class="mono" x="{pl - 12:.1f}" y="{gy + 3.5:.1f}" text-anchor="end" '
+            f'font-size="10.5" fill="#64748b">{val}</text>'
+        )
+
+    # X-axis date labels (evenly spaced + last day)
+    x_labels = []
+    label_indices = sorted(set([0, 5, 10, 15, 20, 25, n - 1]))
+    for idx in label_indices:
+        if 0 <= idx < n:
+            try:
+                lbl = dt.date.fromisoformat(recent[idx]["date"]).strftime("%d %b")
+            except ValueError:
+                lbl = recent[idx]["date"][-5:]
+            anchor = "start" if idx == 0 else ("end" if idx == n - 1 else "middle")
+            x_labels.append(
+                f'<text class="mono" x="{x_at(idx):.1f}" y="{h - 20}" text-anchor="{anchor}" '
+                f'font-size="10.5" fill="#64748b">{esc(lbl)}</text>'
+            )
+
+    # Data point dots
+    dots_svg = []
+    for i, (px, py) in enumerate(pts):
+        c = counts[i]
+        if c == 0:
+            continue
+        r = 4.6 if i == peak_idx else 3.0
+        fill = accent if i == peak_idx else accent2
+        dots_svg.append(
+            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{r}" fill="{fill}" stroke="#070b14" stroke-width="1.5"/>'
+        )
+
+    # Peak day callout pill (never covers the peak dot!)
+    pkx, pky = pts[peak_idx]
+    try:
+        pk_date = dt.date.fromisoformat(recent[peak_idx]["date"]).strftime("%d %b")
+    except ValueError:
+        pk_date = recent[peak_idx]["date"]
+    pill_w = 136
+    if pkx > w - pr - 120:
+        pill_x = pkx - pill_w - 16
+        pill_y = max(pt_y - 12, pky - 13)
+    elif pkx < pl + 120:
+        pill_x = pkx + 16
+        pill_y = max(pt_y - 12, pky - 13)
+    else:
+        pill_x = pkx - pill_w / 2
+        pill_y = max(pt_y - 34, pky - 40)
+    peak_svg = ""
+    if peak_val > 0:
+        peak_svg = f"""
+    <circle cx="{pkx:.1f}" cy="{pky:.1f}" r="9" fill="{accent}" fill-opacity="0.28">
+      <animate attributeName="r" values="6;14;6" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="fill-opacity" values="0.48;0.06;0.48" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <rect x="{pill_x:.1f}" y="{pill_y:.1f}" width="{pill_w}" height="26" rx="13" fill="#0f172a" fill-opacity="0.94" stroke="{accent}" stroke-opacity="0.65" stroke-width="1.1"/>
+    <text class="mono" x="{pill_x + pill_w / 2:.1f}" y="{pill_y + 17:.1f}" text-anchor="middle" font-size="10.5" font-weight="700" fill="{accent}">peak: {peak_val} · {esc(pk_date)}</text>"""
+
+    # Header summary pills
+    chips = [
+        ("30d total", str(total_30), accent),
+        ("daily avg", f"{avg_30:.1f}", accent2),
+        ("active", f"{active_30}/{n}d", "#e2e8f0"),
+    ]
+    chips_svg = []
+    cx = w - pr
+    for label, val, col in reversed(chips):
+        cw = max(84, (len(label) + len(val)) * 6.5 + 32)
+        cx -= cw
+        chips_svg.append(
+            f'<rect x="{cx:.1f}" y="22" width="{cw:.1f}" height="34" rx="10" fill="#0f172a" fill-opacity="0.8" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>'
+            f'<text class="mono" x="{cx + 12:.1f}" y="43" font-size="11" fill="#94a3b8">{esc(label)} </text>'
+            f'<text class="mono" x="{cx + cw - 12:.1f}" y="43" text-anchor="end" font-size="12" font-weight="700" fill="{col}">{esc(val)}</text>'
+        )
+        cx -= 10
+
+    demo_tag = " · preview data" if stats.get("source") == "demo" else ""
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="30-day activity line graph">
+  <defs>
+    <linearGradient id="agBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="55%" stop-color="#0a0f1e"/>
+      <stop offset="100%" stop-color="#05070e"/>
+    </linearGradient>
+    <linearGradient id="agLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{accent2}"/>
+      <stop offset="58%" stop-color="{accent}"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+    <linearGradient id="agArea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="{accent2}" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="{accent2}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="agClip">
+      <rect width="{w}" height="{h}" rx="18"/>
+    </clipPath>
+    <filter id="agGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <style>
+    .sans {{ font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }}
+    .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
+  </style>
+
+  <g clip-path="url(#agClip)">
+    <rect width="{w}" height="{h}" fill="url(#agBg)"/>
+    <text class="mono" x="34" y="36" font-size="13" font-weight="600" fill="{accent}">~/activity-graph</text>
+    <text class="sans" x="34" y="57" font-size="13" fill="#94a3b8">last {n} days contribution trend{demo_tag}</text>
+    {''.join(chips_svg)}
+
+    <!-- Grid -->
+    {''.join(grid_svg)}
+    {''.join(x_labels)}
+
+    <!-- Area & Smooth Curve -->
+    <path d="{area_d}" fill="url(#agArea)"/>
+    <path d="{line_d}" fill="none" stroke="url(#agLine)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#agGlow)"/>
+
+    <!-- Points & Peak Callout -->
+    {''.join(dots_svg)}
+    {peak_svg}
+  </g>
+  <rect x="0.75" y="0.75" width="{w - 1.5}" height="{h - 1.5}" rx="17.5" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1.5"/>
+</svg>
+"""
+
+
 def render_readme(cfg: dict[str, Any]) -> str:
     link_imgs = []
     for lk in cfg.get("links", []):
@@ -1076,6 +1268,10 @@ def render_readme(cfg: dict[str, Any]) -> str:
 <br/><br/>
 
 <img src="./assets/fish-tank.svg" alt="Contribution fish tank" width="100%"/>
+
+<br/><br/>
+
+<img src="./assets/activity-graph.svg" alt="30-day activity line graph" width="100%"/>
 
 <br/><br/>
 
@@ -1141,6 +1337,7 @@ def render_preview(cfg: dict[str, Any]) -> str:
     <div class="links">{links_html}</div>
     <img src="../assets/city.svg" alt="3D City">
     <img src="../assets/fish-tank.svg" alt="Fish Tank">
+    <img src="../assets/activity-graph.svg" alt="Activity Graph">
     <div class="projects">{projs_html}</div>
     <img src="../assets/tools.svg" alt="Tools">
   </div>
@@ -1174,6 +1371,9 @@ def main() -> None:
     (ASSETS_DIR / "city.svg").write_text(render_city(cfg, stats), encoding="utf-8")
     (ASSETS_DIR / "fish-tank.svg").write_text(
         render_fish_tank(cfg, stats), encoding="utf-8"
+    )
+    (ASSETS_DIR / "activity-graph.svg").write_text(
+        render_activity_graph(cfg, stats), encoding="utf-8"
     )
 
     for lk in cfg.get("links", []):
