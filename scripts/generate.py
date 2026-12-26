@@ -712,13 +712,13 @@ def render_city(cfg: dict[str, Any], stats: dict[str, Any]) -> str:
                 front_pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in (p0, p1, tp1, tp0))
                 side_pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in (p1, p2, tp2, tp1))
 
-                phase = round((col * 0.14) + (row * 0.11), 2)
-                # Negative begin starts the skyline mid-wave immediately on load!
-                amp = 5.0 + min(5.0, (count / max_count) * 5.0)
+                phase = round(((col * 0.16) + (row * 0.12)) % 2.8, 2)
+                # Bold, silky-smooth continuous 3D wave (10–22px amplitude, zero jank!)
+                amp = 10.0 + min(12.0, (count / max_count) * 12.0)
                 buildings.append(
-                    f'<g class="bldg" style="animation-delay:{-phase}s">'
+                    f'<g class="bldg">'
                     f'<animateTransform attributeName="transform" type="translate" '
-                    f'values="0 0;0 {-amp:.1f};0 0" begin="-{phase}s" dur="3.8s" '
+                    f'values="0 0;0 {-amp:.1f};0 0" begin="-{phase}s" dur="2.8s" '
                     f'calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" keyTimes="0;0.5;1" '
                     f'repeatCount="indefinite"/>'
                     f'<polygon points="{side_pts}" fill="{right_c}"/>'
@@ -762,17 +762,19 @@ def render_city(cfg: dict[str, Any], stats: dict[str, Any]) -> str:
     # Ambient rising data sparks over the city skyline
     sparks = []
     for sx, sy0, sy1, sr, scol, sdur, sdel in [
-        (118, 340, 150, 2.1, "#4ade80", 4.6, 0.0),
-        (188, 360, 140, 1.8, accent, 5.2, 1.3),
-        (274, 385, 165, 2.3, "#fb923c", 4.8, 0.7),
-        (352, 405, 175, 1.9, "#f472b6", 5.6, 2.2),
-        (430, 395, 155, 2.2, "#a855f7", 4.4, 1.0),
-        (492, 375, 145, 2.0, "#38bdf8", 5.0, 2.9),
+        (118, 340, 130, 2.6, "#4ade80", 3.2, 0.0),
+        (188, 360, 125, 2.2, accent, 3.6, 1.1),
+        (274, 385, 145, 2.8, "#fb923c", 3.4, 0.6),
+        (352, 405, 155, 2.4, "#f472b6", 3.9, 1.8),
+        (430, 395, 140, 2.6, "#a855f7", 3.1, 0.9),
+        (492, 375, 135, 2.5, "#38bdf8", 3.5, 2.1),
+        (230, 390, 150, 2.0, accent, 4.0, 1.5),
+        (392, 410, 160, 2.1, "#38bdf8", 3.3, 0.4),
     ]:
         sparks.append(
             f'<circle cx="{sx}" cy="{sy0}" r="{sr}" fill="{scol}">'
             f'<animate attributeName="cy" values="{sy0};{sy1}" begin="-{sdel}s" dur="{sdur}s" repeatCount="indefinite"/>'
-            f'<animate attributeName="opacity" values="0;0.85;0.5;0" keyTimes="0;0.25;0.75;1" begin="-{sdel}s" dur="{sdur}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;0.95;0.6;0" keyTimes="0;0.25;0.75;1" begin="-{sdel}s" dur="{sdur}s" repeatCount="indefinite"/>'
             f'</circle>'
         )
 
@@ -837,12 +839,12 @@ def render_city(cfg: dict[str, Any], stats: dict[str, Any]) -> str:
     </radialGradient>
     <linearGradient id="waveBeam" x1="-30%" y1="0%" x2="10%" y2="40%">
       <stop offset="0%" stop-color="{accent}" stop-opacity="0"/>
-      <stop offset="38%" stop-color="#38bdf8" stop-opacity="0.10"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.22"/>
-      <stop offset="62%" stop-color="{accent}" stop-opacity="0.14"/>
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.16"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="65%" stop-color="{accent}" stop-opacity="0.20"/>
       <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
-      <animate attributeName="x1" values="-45%;115%" dur="4.2s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="-5%;155%" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="x1" values="-45%;115%" dur="3.0s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-5%;155%" dur="3.0s" repeatCount="indefinite"/>
     </linearGradient>
     <clipPath id="cityClip">
       <rect width="{w}" height="{h}" rx="18"/>
@@ -851,13 +853,6 @@ def render_city(cfg: dict[str, Any], stats: dict[str, Any]) -> str:
   <style>
     .sans {{ font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }}
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
-    @keyframes shimmerGlow {{
-      0%, 100% {{ filter: brightness(1); }}
-      50% {{ filter: brightness(1.18); }}
-    }}
-    .bldg {{
-      animation: shimmerGlow 3.8s ease-in-out infinite;
-    }}
   </style>
 
   <g clip-path="url(#cityClip)">
