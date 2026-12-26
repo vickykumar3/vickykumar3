@@ -24,9 +24,6 @@
 
 <br/><br/>
 
-<img src="./assets/activity-graph.svg" alt="30-day activity line graph" width="100%"/>
-
-<br/><br/>
 
 <table>
   <tr>
