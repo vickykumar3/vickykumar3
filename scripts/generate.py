@@ -712,9 +712,15 @@ def render_city(cfg: dict[str, Any], stats: dict[str, Any]) -> str:
                 front_pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in (p0, p1, tp1, tp0))
                 side_pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in (p1, p2, tp2, tp1))
 
-                delay = round(0.014 * col + 0.03 * (6 - row), 2)
+                phase = round((col * 0.14) + (row * 0.11), 2)
+                # Negative begin starts the skyline mid-wave immediately on load!
+                amp = 5.0 + min(5.0, (count / max_count) * 5.0)
                 buildings.append(
-                    f'<g class="bldg" style="animation-delay:{delay}s">'
+                    f'<g class="bldg" style="animation-delay:{-phase}s">'
+                    f'<animateTransform attributeName="transform" type="translate" '
+                    f'values="0 0;0 {-amp:.1f};0 0" begin="-{phase}s" dur="3.8s" '
+                    f'calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" keyTimes="0;0.5;1" '
+                    f'repeatCount="indefinite"/>'
                     f'<polygon points="{side_pts}" fill="{right_c}"/>'
                     f'<polygon points="{front_pts}" fill="{left_c}"/>'
                     f'<polygon points="{top_pts}" fill="{top_c}"/>'
@@ -740,16 +746,35 @@ def render_city(cfg: dict[str, Any], stats: dict[str, Any]) -> str:
         ly = max(112.0, by - 44)
         callout_svg = f"""
   <g>
-    <circle cx="{bx:.1f}" cy="{by:.1f}" r="7" fill="{accent}" fill-opacity="0.28">
-      <animate attributeName="r" values="5;12;5" dur="2.4s" repeatCount="indefinite"/>
-      <animate attributeName="fill-opacity" values="0.45;0.05;0.45" dur="2.4s" repeatCount="indefinite"/>
+    <circle cx="{bx:.1f}" cy="{by:.1f}" r="9" fill="{accent}" fill-opacity="0.32">
+      <animate attributeName="r" values="5;16;5" dur="2.1s" repeatCount="indefinite"/>
+      <animate attributeName="fill-opacity" values="0.55;0.04;0.55" dur="2.1s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="{bx:.1f}" cy="{by:.1f}" r="3.5" fill="{accent}"/>
-    <path d="M {bx:.1f},{by:.1f} L {lx - 6:.1f},{ly + 14:.1f} L {lx + 4:.1f},{ly + 14:.1f}" fill="none" stroke="{accent}" stroke-width="1" stroke-dasharray="3 2"/>
-    <rect x="{lx + 4:.1f}" y="{ly - 6:.1f}" width="154" height="36" rx="8" fill="#0f172a" fill-opacity="0.92" stroke="{accent}" stroke-opacity="0.55" stroke-width="1"/>
+    <circle cx="{bx:.1f}" cy="{by:.1f}" r="3.8" fill="{accent}"/>
+    <path d="M {bx:.1f},{by:.1f} L {lx - 6:.1f},{ly + 14:.1f} L {lx + 4:.1f},{ly + 14:.1f}" fill="none" stroke="{accent}" stroke-width="1.2" stroke-dasharray="4 3">
+      <animate attributeName="stroke-dashoffset" values="14;0" dur="1.4s" repeatCount="indefinite"/>
+    </path>
+    <rect x="{lx + 4:.1f}" y="{ly - 6:.1f}" width="154" height="36" rx="8" fill="#0f172a" fill-opacity="0.92" stroke="{accent}" stroke-opacity="0.65" stroke-width="1"/>
     <text class="mono" x="{lx + 14:.1f}" y="{ly + 9:.1f}" font-size="9.5" fill="{accent}">best day · {esc(best_date_str)}</text>
     <text class="sans" x="{lx + 14:.1f}" y="{ly + 24:.1f}" font-size="11.5" font-weight="700" fill="#f8fafc">{best_val} contributions</text>
   </g>"""
+
+    # Ambient rising data sparks over the city skyline
+    sparks = []
+    for sx, sy0, sy1, sr, scol, sdur, sdel in [
+        (118, 340, 150, 2.1, "#4ade80", 4.6, 0.0),
+        (188, 360, 140, 1.8, accent, 5.2, 1.3),
+        (274, 385, 165, 2.3, "#fb923c", 4.8, 0.7),
+        (352, 405, 175, 1.9, "#f472b6", 5.6, 2.2),
+        (430, 395, 155, 2.2, "#a855f7", 4.4, 1.0),
+        (492, 375, 145, 2.0, "#38bdf8", 5.0, 2.9),
+    ]:
+        sparks.append(
+            f'<circle cx="{sx}" cy="{sy0}" r="{sr}" fill="{scol}">'
+            f'<animate attributeName="cy" values="{sy0};{sy1}" begin="-{sdel}s" dur="{sdur}s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0;0.85;0.5;0" keyTimes="0;0.25;0.75;1" begin="-{sdel}s" dur="{sdur}s" repeatCount="indefinite"/>'
+            f'</circle>'
+        )
 
     # Right side stat cards (2x3)
     stat_items = [
@@ -805,15 +830,19 @@ def render_city(cfg: dict[str, Any], stats: dict[str, Any]) -> str:
       <stop offset="100%" stop-color="#05070e"/>
     </linearGradient>
     <radialGradient id="cglow" cx="32%" cy="62%" r="48%">
-      <stop offset="0%" stop-color="{accent}" stop-opacity="0.1"/>
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.16">
+        <animate attributeName="stop-opacity" values="0.10;0.22;0.10" dur="4.2s" repeatCount="indefinite"/>
+      </stop>
       <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="waveBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="waveBeam" x1="-30%" y1="0%" x2="10%" y2="40%">
       <stop offset="0%" stop-color="{accent}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.11"/>
+      <stop offset="38%" stop-color="#38bdf8" stop-opacity="0.10"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="62%" stop-color="{accent}" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
-      <animate attributeName="x1" values="-40%;110%" dur="6s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="0%;150%" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="x1" values="-45%;115%" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-5%;155%" dur="4.2s" repeatCount="indefinite"/>
     </linearGradient>
     <clipPath id="cityClip">
       <rect width="{w}" height="{h}" rx="18"/>
@@ -822,12 +851,12 @@ def render_city(cfg: dict[str, Any], stats: dict[str, Any]) -> str:
   <style>
     .sans {{ font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }}
     .mono {{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
-    @keyframes rise {{
-      0% {{ opacity: 0.25; transform: translateY(14px); }}
-      100% {{ opacity: 1; transform: translateY(0px); }}
+    @keyframes shimmerGlow {{
+      0%, 100% {{ filter: brightness(1); }}
+      50% {{ filter: brightness(1.18); }}
     }}
     .bldg {{
-      animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: shimmerGlow 3.8s ease-in-out infinite;
     }}
   </style>
 
@@ -842,7 +871,8 @@ def render_city(cfg: dict[str, Any], stats: dict[str, Any]) -> str:
 
     <!-- 3D Isometric City -->
     <g>{''.join(buildings)}</g>
-    <rect x="28" y="110" width="536" height="330" fill="url(#waveBeam)" style="pointer-events:none"/>
+    <g style="pointer-events:none">{''.join(sparks)}</g>
+    <rect x="28" y="110" width="536" height="338" fill="url(#waveBeam)" style="pointer-events:none"/>
     {callout_svg}
 
     <!-- Stats Cards -->
