@@ -839,13 +839,21 @@ def render_city(cfg: dict[str, Any], stats: dict[str, Any]) -> str:
     </radialGradient>
     <linearGradient id="waveBeam" x1="-30%" y1="0%" x2="10%" y2="40%">
       <stop offset="0%" stop-color="{accent}" stop-opacity="0"/>
-      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.16"/>
-      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.30"/>
-      <stop offset="65%" stop-color="{accent}" stop-opacity="0.20"/>
+      <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.24"/>
+      <stop offset="65%" stop-color="{accent}" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
       <animate attributeName="x1" values="-45%;115%" dur="3.0s" repeatCount="indefinite"/>
       <animate attributeName="x2" values="-5%;155%" dur="3.0s" repeatCount="indefinite"/>
     </linearGradient>
+    <radialGradient id="beamFade" cx="50%" cy="56%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="68%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="beamMask">
+      <rect x="28" y="110" width="536" height="338" fill="url(#beamFade)"/>
+    </mask>
     <clipPath id="cityClip">
       <rect width="{w}" height="{h}" rx="18"/>
     </clipPath>
@@ -867,7 +875,7 @@ def render_city(cfg: dict[str, Any], stats: dict[str, Any]) -> str:
     <!-- 3D Isometric City -->
     <g>{''.join(buildings)}</g>
     <g style="pointer-events:none">{''.join(sparks)}</g>
-    <rect x="28" y="110" width="536" height="338" fill="url(#waveBeam)" style="pointer-events:none"/>
+    <rect x="28" y="110" width="536" height="338" fill="url(#waveBeam)" mask="url(#beamMask)" style="pointer-events:none"/>
     {callout_svg}
 
     <!-- Stats Cards -->
